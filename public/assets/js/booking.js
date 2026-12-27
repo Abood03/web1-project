@@ -38,3 +38,6 @@ form.addEventListener('submit', (event) => {
 });
 
 submitButton.disabled = false;
+
+// Revalidate restored form values when returning through browser history.
+window.addEventListener('pageshow', updateQuote);
