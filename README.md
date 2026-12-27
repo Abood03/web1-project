@@ -47,3 +47,25 @@ Booking quotes and ratings run entirely in the browser. Use sample details when 
 
 - [Project guide and file map](docs/project-guide.md) covers the code structure, price calculation, and browser checks.
 - [Publishing guide](docs/publishing.md) covers visibility, asset credits, and optional website hosting.
+
+## Verify the booking calculator
+
+A two-night Standard stay with breakfast costs **$230**. Changing checkout to the arrival day must hide that quote. The browser test exercises both states with fictional contact information.
+
+![Sample quote from Chromium](docs/quote.png)
+
+Use Python 3 and run the server in one terminal.
+
+```sh
+python -m http.server 8080 --bind 127.0.0.1 --directory public
+```
+
+Run the check from the repository root in another terminal.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python test_booking.py
+```
+
+This course demo calculates a quote locally. It has no inventory, payment processing or reservation service. A useful follow-up would be keyboard navigation tests across the room gallery.
